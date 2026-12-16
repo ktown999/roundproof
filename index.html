@@ -74,7 +74,7 @@ h2{font-size:34px;letter-spacing:-.025em;margin:0 0 10px;font-weight:640}
 .card p{margin:0;color:var(--muted);font-size:14.5px}
 .step{border-top:2px solid var(--ink);padding-top:18px}
 .step .n{font-size:12.5px;letter-spacing:.14em;color:var(--amber-ink);font-weight:650}
-.price{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.price{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:34px;max-width:820px}
 .price .card{padding:26px;display:flex;flex-direction:column}
 .price .amt{font-size:40px;letter-spacing:-.03em;font-weight:660;margin:12px 0 2px}
 .price .amt small{font-size:14px;color:var(--muted);font-weight:500;letter-spacing:0}
@@ -240,7 +240,7 @@ dialog::backdrop{background:rgba(16,17,20,.45)}
 
       <div class="card hi">
         <span class="tag">Launch · first 30</span>
-        <div class="eyebrow" style="margin-top:12px">Per project</div>
+        <div class="eyebrow" style="margin-top:12px">Pro · per project</div>
         <div class="amt">$5<small> / project</small></div>
         <div class="was">Launch price for the first 30 customers · standard $9 / project after that</div>
         <ul>
@@ -250,32 +250,15 @@ dialog::backdrop{background:rgba(16,17,20,.45)}
           <li>Comment export</li>
           <li>No expiry</li>
         </ul>
-        <button class="btn amber" type="button" data-checkout="project_launch">Get one project — $5</button>
-        <div class="alt">Need it at standard price? <button type="button" data-checkout="project_standard">$9 per project</button></div>
-      </div>
-
-      <div class="card hi">
-        <span class="tag">Launch · first 30</span>
-        <div class="eyebrow" style="margin-top:12px">Studio · monthly</div>
-        <div class="amt">$7<small> / month</small></div>
-        <div class="was">Launch price for the first 30 customers · standard $19 / month after that</div>
-        <ul>
-          <li>Unlimited projects</li>
-          <li>Everything in per-project</li>
-          <li>Your logo on the client page</li>
-          <li>Saved clause templates</li>
-          <li>Cancel anytime</li>
-        </ul>
-        <button class="btn amber" type="button" data-checkout="studio_launch">Start Studio — $7/mo</button>
-        <div class="alt">Need it at standard price? <button type="button" data-checkout="studio_standard">$19 per month</button></div>
+        <button class="btn amber" type="button" data-buy="pro">Get one project — $5</button>
       </div>
     </div>
 
     <div class="ladder" aria-label="Price ladder">
       <b>Price ladder:</b>
       <span>Free $0</span><span class="ar">→</span>
-      <span><b>Launch (first 30 customers):</b> $5 / project · $7 / month</span><span class="ar">→</span>
-      <span><b>Standard:</b> $9 / project · $19 / month</span>
+      <span><b>Launch (first 30 customers):</b> $5 / project</span><span class="ar">→</span>
+      <span><b>Standard:</b> $9 / project</span>
       <span class="ar">·</span>
       <span>Every paid order includes a 7-day money-back guarantee.</span>
     </div>
@@ -287,7 +270,8 @@ dialog::backdrop{background:rgba(16,17,20,.45)}
         <p>Buy it, use it. If it doesn’t fit how you work, reply to your receipt within 7 days and you get a full refund — no form, no questions. Card refunds usually appear within 5–10 business days.</p>
       </div>
     </div>
-    <p class="sub" style="margin-top:12px;font-size:12.5px">Checkout is handled by Polar as merchant of record (cards, tax receipts and refunds). Prices in USD. The launch coupon is limited to 30 uses — that is the actual limit, not a countdown timer.</p>
+    <p class="sub" style="margin-top:12px;font-size:12.5px" id="assureSetup"><b>Checkout is not connected yet</b> — nothing on this page can charge a card. Payment through Polar, Gumroad or Payhip opens after setup; until then write to <a href="mailto:bridgeco31@gmail.com?subject=RoundProof%20reservation">bridgeco31@gmail.com</a> with the project you want. Prices in USD. The launch coupon is limited to 30 uses — that is the actual limit, not a countdown timer.</p>
+    <p class="sub" style="margin-top:12px;font-size:12.5px" id="assureLive" hidden><b>Checkout is open.</b> <b>Polar</b> is the merchant of record (cards, tax receipts and refunds); Gumroad and Payhip sell the same plan. Prices in USD. The launch coupon is limited to 30 uses — that is the actual limit, not a countdown timer.</p>
   </div>
 </section>
 
@@ -315,7 +299,7 @@ dialog::backdrop{background:rgba(16,17,20,.45)}
       <details><summary>Do you store my files?</summary><p>No. RoundProof embeds the link you already use (YouTube unlisted, Vimeo, Drive preview). The media stays where it is; we keep the comments, versions and timestamps.</p></details>
       <details><summary>Is an approval legally binding?</summary><p>It is a record, not a legal opinion or a contract. It documents which version was approved, when, and what was asked for in each round. If a dispute goes further, that record is the thing you attach.</p></details>
       <details><summary>What counts as one round?</summary><p>One batch of feedback. When your client submits the round, additional notes become a new round — which is exactly what you want to show when the third round arrives on a two-round package.</p></details>
-      <details><summary>What is the difference between the launch price and standard price?</summary><p>The product is the same. The launch coupon is limited to 30 paying customers: $5 per project or $7 per month. After the 30 uses are gone, the standard price of $9 per project or $19 per month applies. There is no countdown timer.</p></details>
+      <details><summary>What is the difference between the launch price and standard price?</summary><p>The product is the same. The launch code RP30 is limited to 30 uses: $5 per project. After the 30 uses are gone, the standard price of $9 per project applies. There is no countdown timer.</p></details>
       <details><summary>What if it isn’t for me?</summary><p>Reply to your receipt within 7 days and you get a full refund — no reason needed. Card refunds usually appear within 5–10 business days.</p></details>
       <details><summary>I only need this once.</summary><p>Then pay $5 (launch) or $9 (standard) for that project. There is no subscription trap for a single delivery.</p></details>
       <details><summary>Where is my data kept?</summary><p>Everything you type stays in this browser until the hosted version ships. The client link carries the round, the comments and the approval in the URL itself, so it opens on any device with no account — and it does not change after you send it.</p></details>
@@ -349,10 +333,7 @@ dialog::backdrop{background:rgba(16,17,20,.45)}
     <h3 id="dlgTitle">Checkout</h3>
     <p class="price-line" id="dlgPrice"></p>
     <p class="note" id="dlgNote"></p>
-    <div class="row">
-      <a class="btn primary" id="dlgMail" href="mailto:bridgeco31@gmail.com">Email to reserve</a>
-      <button class="btn ghost" type="button" id="dlgClose">Close</button>
-    </div>
+    <div class="row" id="dlgRow"></div>
   </div>
 </dialog>
 
@@ -377,45 +358,80 @@ dialog::backdrop{background:rgba(16,17,20,.45)}
     }).catch(function () {});
   });
 
-  /* Polar checkout placeholders — paste your Polar checkout links here. */
-  var POLAR_CHECKOUT = {
-    project_launch: '',   /* Polar one-time product — $5 launch coupon cap 30 */
-    studio_launch: '',    /* Polar subscription — $7/mo launch coupon cap 30 */
-    project_standard: '', /* Polar one-time product — $9 */
-    studio_standard: ''   /* Polar subscription — $19/mo */
-  };
+  /* Checkout slots — paste Polar / Gumroad / Payhip links in CHECKOUT and the wording
+     and buttons turn live; while every slot is empty the page says so in the open. */
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var CHECKOUT = { polar: { pro: '' }, gumroad: { pro: '' }, payhip: { pro: '' } };
   var PLANS = {
-    project_launch: { name: 'RoundProof · Per project — launch price', price: '$5 one-time', note: 'One project, unlimited rounds, clean approval PDF, version history, comment export. Launch price for the first 30 customers (coupon limited to 30 uses); standard price is $9.' },
-    project_standard: { name: 'RoundProof · Per project', price: '$9 one-time', note: 'One project, unlimited rounds, clean approval PDF, version history, comment export.' },
-    studio_launch: { name: 'RoundProof · Studio — launch price', price: '$7 / month', note: 'Unlimited projects, your logo on the client page, saved clause templates. Launch price for the first 30 customers (coupon limited to 30 uses); standard price is $19/mo.' },
-    studio_standard: { name: 'RoundProof · Studio', price: '$19 / month', note: 'Unlimited projects, your logo on the client page, saved clause templates, cancel anytime.' }
+    pro: { name: 'RoundProof Pro — per project', price: '$9 one-time', note: 'One project, unlimited rounds, clean approval PDF, version history, comment export. No expiry.' }
   };
+  function checkoutLive() {
+    for (var p in CHECKOUT) {
+      if (!Object.prototype.hasOwnProperty.call(CHECKOUT, p)) continue;
+      for (var k in CHECKOUT[p]) {
+        if (Object.prototype.hasOwnProperty.call(CHECKOUT[p], k) && CHECKOUT[p][k]) return true;
+      }
+    }
+    return false;
+  }
+  function renderCheckout() {
+    var live = checkoutLive(), L = document.getElementById('assureLive'), S = document.getElementById('assureSetup');
+    if (L) L.hidden = !live;
+    if (S) S.hidden = live;
+  }
+  renderCheckout();
+
   var dlg = document.getElementById('checkoutDlg');
   var dlgTitle = document.getElementById('dlgTitle');
   var dlgPrice = document.getElementById('dlgPrice');
   var dlgNote = document.getElementById('dlgNote');
-  var dlgMail = document.getElementById('dlgMail');
-
-  document.querySelectorAll('[data-checkout]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var key = btn.getAttribute('data-checkout');
-      var plan = PLANS[key];
-      if (!plan) return;
-      var url = POLAR_CHECKOUT[key];
-      if (url) { window.location.href = url; return; }
-      dlgTitle.textContent = plan.name;
-      dlgPrice.innerHTML = '<b>' + plan.price + '</b> · 7-day money-back guarantee, no reason asked.';
-      dlgNote.textContent = plan.note + ' Checkout is handled by Polar as merchant of record. The Polar checkout link for this plan is not connected in this build yet — reserve it by email and we will send a secure payment link.';
-      dlgMail.href = 'mailto:bridgeco31@gmail.com?subject=' + encodeURIComponent('RoundProof — reserve ' + plan.name) + '&body=' + encodeURIComponent('Hi COREBRIDGE,\n\nI would like to reserve ' + plan.name + ' (' + plan.price + ').\n\nPlease send the secure Polar checkout link.\n\nThanks,');
-      if (typeof dlg.showModal === 'function') dlg.showModal();
-      else dlg.setAttribute('open', '');
+  var dlgRow = document.getElementById('dlgRow');
+  function closeDlg() { if (dlg && dlg.open) dlg.close(); }
+  function showDlg(title, priceHtml, noteHtml, buttons) {
+    dlgTitle.textContent = title;
+    dlgPrice.innerHTML = priceHtml || '';
+    dlgNote.innerHTML = noteHtml || '';
+    dlgRow.innerHTML = '';
+    (buttons || []).forEach(function (b) {
+      if (b.href) {
+        var a = document.createElement('a'); a.className = 'btn ' + b.cls; a.href = b.href; a.textContent = b.label;
+        dlgRow.appendChild(a);
+      } else {
+        var el = document.createElement('button'); el.type = 'button'; el.className = 'btn ' + b.cls; el.textContent = b.label;
+        el.addEventListener('click', b.fn); dlgRow.appendChild(el);
+      }
     });
+    if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+  }
+  function reserveHref() {
+    return 'mailto:bridgeco31@gmail.com?subject=' + encodeURIComponent('RoundProof — reservation') + '&body=' + encodeURIComponent('Project: \nName: \n');
+  }
+  function goCheckout(provider) {
+    var url = (CHECKOUT[provider] || {}).pro;
+    if (url) { window.open(url, '_blank', 'noopener'); return; }
+    showDlg('Checkout is not open yet', '',
+      '<p>The ' + esc(provider) + ' checkout is not connected yet. Nothing is charged here.</p>' +
+      '<p>Write to <b>bridgeco31@gmail.com</b> with the project you want and you will get a payment link and a licence key.</p>',
+      [{ label: 'Write to reserve', cls: 'primary', href: reserveHref() }, { label: 'Close', cls: 'ghost', fn: closeDlg }]);
+  }
+  function buyDialog() {
+    var plan = PLANS.pro, live = checkoutLive();
+    showDlg(plan.name,
+      '<b>$9 one-time</b> — or <b>$5</b> with the launch code <b>RP30</b> for the first 30 customers. 7-day money-back guarantee, no reason asked.',
+      plan.note + ' ' + (live
+        ? 'Polar is the merchant of record: cards, tax receipts and refunds. Gumroad and Payhip sell the same plan, and a licence key arrives with the receipt.'
+        : 'Checkout is not connected in this build yet, so nothing here can charge a card. Write to bridgeco31@gmail.com with the project you want and you will get a payment link and a licence key.'),
+      [{ label: 'Polar', cls: 'primary', fn: function () { goCheckout('polar'); } },
+       { label: 'Gumroad', cls: 'primary', fn: function () { goCheckout('gumroad'); } },
+       { label: 'Payhip', cls: 'primary', fn: function () { goCheckout('payhip'); } },
+       { label: 'Close', cls: 'ghost', fn: closeDlg }]);
+  }
+  document.querySelectorAll('[data-buy]').forEach(function (btn) {
+    btn.addEventListener('click', buyDialog);
   });
-  var dlgClose = document.getElementById('dlgClose');
-  if (dlgClose) dlgClose.addEventListener('click', function () { if (dlg.open) dlg.close(); });
   if (dlg) dlg.addEventListener('click', function (e) { if (e.target === dlg && dlg.open) dlg.close(); });
 
-  window.RP_LANDING = { POLAR_CHECKOUT: POLAR_CHECKOUT, PLANS: PLANS };
+  window.RP_LANDING = { CHECKOUT: CHECKOUT, PLANS: PLANS, checkoutLive: checkoutLive, renderCheckout: renderCheckout, buyDialog: buyDialog, goCheckout: goCheckout };
 })();
 </script>
 </body>

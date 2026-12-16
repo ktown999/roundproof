@@ -174,6 +174,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--amber);outline-o
   <a class="mark" href="index.html"><i></i>RoundProof</a>
   <div class="crumb" id="crumb"></div>
   <div class="spacer"></div>
+  <button class="btn-ghost" type="button" id="planChip" title="Plan and licence">Free plan</button>
   <button class="btn-ghost" type="button" id="btnSettings" title="Studio view — edit this project">Project settings</button>
   <div class="pill round" id="topRoundPill">Round 2 of 2</div>
   <div class="pill">Client view</div>
@@ -226,7 +227,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--amber);outline-o
         <div class="cs">Opens RetainerLens with this client in mind — one read-only link shows hours used, hours left and the work log, no client login. <a href="https://ktown999.github.io/retainerlens/client.html?demo=1&from=roundproof" id="crosslinkDemo" target="_blank" rel="noopener">See a sample client link</a>.</div>
       </div>
 
-      <div class="upnote" id="upgradeNote">Free record is a watermarked preview. Pro removes the watermark and adds unlimited rounds, version history and comment export — launch price $5 per project or $7 per month for the first 30. <a href="index.html#pricing">See pricing →</a></div>
+      <div class="upnote" id="upgradeNote">Free record is a watermarked preview. Pro removes the watermark and adds unlimited rounds, version history and comment export — $9 per project, or $5 with the launch code RP30 for the first 30. <a href="index.html#pricing">See pricing →</a></div>
       <div class="hint">Saved to this project’s record. The client page stays read-only.</div>
     </div>
   </aside>
@@ -255,12 +256,31 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--amber);outline-o
       <div class="row" style="justify-content:flex-start;margin-top:9px"><button class="btn-ghost" type="button" id="btnAddNote">+ Add comment</button><span class="hint" id="noteHint" style="margin:0"></span></div>
     </div>
     <div class="sect">
-      <label class="checkline"><input type="checkbox" id="sPro"> Preview Pro in this demo (clean PDF, no watermark)</label>
+      <h3>Licence</h3>
+      <p class="lede" id="licState" style="margin:0 0 8px">No licence in this browser.</p>
+      <p class="lede" id="licHint" style="margin:0 0 8px;font-size:11.5px"></p>
+      <button class="btn-ghost" type="button" id="btnLicense">Enter a licence key</button>
     </div>
     <div class="row">
       <button class="btn-ghost left" type="button" id="sReset">Reset sample</button>
       <button class="btn-ghost" type="button" id="sCancel">Cancel</button>
       <button class="btn-ghost" type="submit" id="sSave" style="background:var(--ink);color:#fff;border-color:var(--ink)">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- licence dialog -->
+<dialog id="licDlg" aria-labelledby="licTitle">
+  <form class="dlg" id="licForm" method="dialog" autocomplete="off">
+    <h2 id="licTitle">Enter a licence key</h2>
+    <p class="lede">Paste the key from your receipt.</p>
+    <label class="fld">Licence key<input type="text" id="licBox" placeholder="RP-PRO-XXXX-XXXX" autocomplete="off" spellcheck="false" style="letter-spacing:.04em;text-transform:uppercase"></label>
+    <p class="lede" id="licMsg" style="margin-top:10px"></p>
+    <p class="lede" id="checkoutNotice" style="margin-top:6px"></p>
+    <p class="lede">Pro keys do not expire.</p>
+    <div class="row">
+      <button class="btn-ghost" type="button" id="licCancel">Cancel</button>
+      <button class="btn-ghost" type="submit" id="licSubmit" style="background:var(--ink);color:#fff;border-color:var(--ink)">Turn it on</button>
     </div>
   </form>
 </dialog>
@@ -285,6 +305,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--amber);outline-o
   var $ = function (id) { return document.getElementById(id); };
   var qs = new URLSearchParams(location.search);
   var LS_KEY = 'rp_state_v1';
+  var DEMO = qs.get('demo_key') === 'pro' ? 'pro' : null;   /* testing switch only — never saved */
+  var EDITION = '';   /* the paid delivery build sets 'pro'; the public build stays free until a licence is entered */
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -408,6 +430,121 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--amber);outline-o
   }
 
   /* =========================================================
+     Licence gate — RP-PRO-<BODY>-<SIG>
+     Checksum: CRC32(material) XOR FNV-1a(material), 4 x 5-bit Crockford base32.
+     The same rule lives in worker/src/index.ts, worker/mint.mjs and qa/mint_test_key.py.
+     ========================================================= */
+  var LICENSE_VERIFY_URL = '';   /* '' = static checksum; a URL = POST {key} and wait for {valid,plan,expiresAt} (fail-closed) */
+  var LIC_ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';   /* Crockford base32: no I, L, O, U */
+  var LIC_SALT = 'COREBRIDGE/ROUNDPROOF/v1';
+  var LIC_TIERS = { PRO: 'pro' };
+  var KEYRE = /^RP-(PRO)-([0-9A-Z]{4})-([0-9A-Z]{4})$/;
+  var CRCT = (function () { var t = new Array(256), c, n, k; for (n = 0; n < 256; n++) { c = n; for (k = 0; k < 8; k++) { c = (c & 1) ? ((0xEDB88320 ^ (c >>> 1)) >>> 0) : (c >>> 1); } t[n] = c >>> 0; } return t; })();
+  function crc32(str) { var s = unescape(encodeURIComponent(str)), c = 0xFFFFFFFF; for (var i = 0; i < s.length; i++) { c = (CRCT[(c ^ s.charCodeAt(i)) & 0xFF] ^ (c >>> 8)) >>> 0; } return (c ^ 0xFFFFFFFF) >>> 0; }
+  function fnv1a(str) { var s = unescape(encodeURIComponent(str)), h = 0x811C9DC5; for (var i = 0; i < s.length; i++) { h = (h ^ s.charCodeAt(i)) >>> 0; h = Math.imul(h, 0x01000193) >>> 0; } return h >>> 0; }
+  function keySig(tier, body) { var m = LIC_SALT + '|' + tier + '|' + body; var h = (crc32(m) ^ fnv1a(m)) >>> 0; return [15, 10, 5, 0].map(function (sh) { return LIC_ALPHABET[(h >>> sh) & 31]; }).join(''); }
+  function keyShape(key) { return KEYRE.exec(key || ''); }
+  function keyChecksumOk(key) { var m = keyShape(key); return !!m && keySig(m[1], m[2]) === m[3]; }
+  var LIC_FAIL = 'rp_lic_fail';
+  function licFails() { try { return JSON.parse(localStorage.getItem(LIC_FAIL) || '{}') || {}; } catch (e) { return {}; } }
+  function licBlocked() { var f = licFails(); return (f.n || 0) >= 5 && (Date.now() - (f.t || 0)) < 60000; }
+  function licFail() { var f = licFails(); f.n = (f.n || 0) + 1; f.t = Date.now(); try { localStorage.setItem(LIC_FAIL, JSON.stringify(f)); } catch (e) {} }
+  function licClear() { try { localStorage.removeItem(LIC_FAIL); } catch (e) {} }
+  function licenceActive(l) { return !!(l && l.kind === 'pro' && !(l.expiresAt && new Date(l.expiresAt) <= new Date())); }
+  function isPro() {
+    if (DEMO === 'pro') return true;
+    if (EDITION === 'pro') return true;
+    if (state.cloud && state.plan === 'pro') return true;
+    return licenceActive(state.license);
+  }
+  function renderLicenceState() {
+    var lic = state.license;
+    if ($('planChip')) $('planChip').textContent = DEMO === 'pro' ? 'Pro plan (demo)' : (isPro() ? 'Pro plan' : 'Free plan');
+    if ($('licState')) {
+      $('licState').textContent = DEMO === 'pro'
+        ? 'Demo licence (Pro) — a testing switch in the address bar. It is not a purchase and it is not saved; close the tab and it is gone.'
+        : lic ? ('Licence ' + lic.key + ' · ' + (lic.verified === 'server' ? 'checked with the seller' : 'checked in this browser'))
+        : 'No licence in this browser.';
+    }
+    if ($('licHint')) {
+      $('licHint').textContent = LICENSE_VERIFY_URL
+        ? 'A key is checked with the seller on this page (POST /api/license). Nothing else is sent, and a key the seller does not know is refused.'
+        : 'Polar, Gumroad and Payhip each issue a key with the receipt. This build has no server, so the key is checked in this browser against its own checksum: that stops a typo or an invented string, not somebody who reads the source. The seller\'s record of the purchase is the real one — write to the address at the bottom if a key stops working.';
+    }
+    if ($('checkoutNotice')) $('checkoutNotice').textContent = checkoutNoticeText();
+  }
+  function activateLicence(key, kind, verified, serverExpiry) {
+    state.license = { key: key, kind: kind, expiresAt: serverExpiry || null, verified: verified || 'checksum', checkedAt: new Date().toISOString() };
+    state.plan = 'pro';
+    licClear();
+    save();
+    if ($('licDlg') && $('licDlg').open) $('licDlg').close();
+    render();
+    toast('Licence accepted: Pro');
+  }
+  function askLicence() {
+    if ($('settingsDlg').open) $('settingsDlg').close();
+    $('licBox').value = '';
+    $('licMsg').textContent = LICENSE_VERIFY_URL
+      ? 'The key is checked with the seller before anything turns on.'
+      : 'This build has no server: the key is checked here against its own checksum. That keeps out a typo or a made-up string, not somebody who reads the source. Where the app is connected to the seller\'s licence server, the key is checked there instead.';
+    $('licDlg').showModal();
+    setTimeout(function () { try { $('licBox').focus(); } catch (e) {} }, 30);
+  }
+  $('licForm').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (licBlocked()) { toast('Too many wrong keys from this browser. Wait a minute, then try again.'); return; }
+    var key = ($('licBox').value || '').toUpperCase().replace(/[^A-Z0-9-]/g, '');
+    var m = keyShape(key);
+    if (!m) { licFail(); toast('That is not the shape of a key from a receipt.'); return; }
+    if (!keyChecksumOk(key)) { licFail(); toast('That key does not check out. One wrong character is enough — copy it again from the receipt.'); return; }
+    var kind = LIC_TIERS[m[1]];
+    if (!LICENSE_VERIFY_URL) { activateLicence(key, kind, 'checksum'); return; }
+    var btn = $('licSubmit'), msg = $('licMsg');
+    if (btn) btn.disabled = true;
+    if (msg) msg.textContent = 'Checking with the seller…';
+    fetch(LICENSE_VERIFY_URL, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key: key }) })
+      .then(function (res) { return res.json().then(function (j) { return { ok: res.ok, body: j || {} }; }, function () { return { ok: false, body: {} }; }); })
+      .then(function (res) {
+        if (btn) btn.disabled = false;
+        var b = res.body || {};
+        if (res.ok && b.valid) {
+          var plan = String(b.plan || '').toLowerCase();
+          activateLicence(key, plan === 'pro' ? plan : kind, 'server', b.expiresAt);
+        } else {
+          licFail();
+          if (msg) msg.textContent = b.message || 'The seller has no record of that key. Nothing was turned on.';
+          toast('The licence server did not accept that key.');
+        }
+      })
+      .catch(function () {
+        if (btn) btn.disabled = false;
+        if (msg) msg.textContent = 'Could not reach the licence server, so nothing was turned on. Try again when you are online, or write to bridgeco31@gmail.com.';
+        toast('Licence server unreachable — nothing changed.');
+      });
+  });
+  $('licCancel').addEventListener('click', function () { $('licDlg').close(); });
+  $('btnLicense').addEventListener('click', askLicence);
+  $('planChip').addEventListener('click', askLicence);
+
+  /* Checkout wording follows the slots (checkoutLive) — used by the plan/licence dialog. */
+  var CHECKOUT = { polar: { pro: '' }, gumroad: { pro: '' }, payhip: { pro: '' } };
+  function checkoutLive() {
+    for (var p in CHECKOUT) {
+      if (!Object.prototype.hasOwnProperty.call(CHECKOUT, p)) continue;
+      for (var k in CHECKOUT[p]) {
+        if (Object.prototype.hasOwnProperty.call(CHECKOUT[p], k) && CHECKOUT[p][k]) return true;
+      }
+    }
+    return false;
+  }
+  function checkoutNoticeText() {
+    return checkoutLive()
+      ? 'Checkout is open. Polar is the merchant of record: cards, tax receipts and refunds. Gumroad and Payhip sell the same plan, and a licence key arrives with the receipt.'
+      : 'Checkout is not connected yet. Nothing in this app can charge a card; see pricing or write to bridgeco31@gmail.com for a payment link and a licence key.';
+  }
+
+  /* =========================================================
      Render
      ========================================================= */
   function render() {
@@ -421,6 +558,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--amber);outline-o
     $('projTitle').textContent = p.title;
     $('projSub').textContent = p.client + ' · prepared by ' + p.studio;
     $('topAvatar').textContent = initials(p.contact);
+    renderLicenceState();
 
     var pill = $('topRoundPill');
     if (approval) { pill.textContent = 'Approved — ' + approval.version; pill.className = 'pill round'; }
@@ -488,7 +626,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--amber);outline-o
       $('done').hidden = false;
       $('stampTitle').textContent = 'Approved — ' + approval.version;
       $('stampWhen').textContent = approval.atLabel + ' · ' + approval.roundLabel + ' · Record ' + approval.recordId;
-      $('upgradeNote').hidden = state.plan !== 'free';
+      $('upgradeNote').hidden = isPro();
     } else {
       $('actions').hidden = false;
       $('done').hidden = true;
@@ -538,8 +676,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--amber);outline-o
     $('sTitle').value = p.title; $('sClient').value = p.client; $('sStudio').value = p.studio;
     $('sRounds').value = p.roundsIncluded; $('sCurrentRound').value = p.currentRound;
     $('sDelivery').value = p.deliveryUrl || '';
-    $('sPro').checked = state.plan !== 'free';
     $('noteName').value = ''; $('noteTime').value = ''; $('noteText').value = ''; $('noteHint').textContent = '';
+    renderLicenceState();
     $('settingsDlg').showModal();
   }
   $('btnSettings').addEventListener('click', openSettings);
@@ -573,7 +711,6 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--amber);outline-o
     p.roundsIncluded = Math.max(1, parseInt($('sRounds').value || '1', 10));
     p.currentRound = Math.max(1, parseInt($('sCurrentRound').value || '1', 10));
     p.deliveryUrl = $('sDelivery').value.trim();
-    state.plan = $('sPro').checked ? 'pro' : 'free';
     save();
     $('settingsDlg').close();
     render();
@@ -586,7 +723,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--amber);outline-o
   var sheetOpen = false;
   $('btnPdf').addEventListener('click', function () {
     var p = P(); if (!p.approval) return;
-    var watermark = state.plan === 'free';
+    var watermark = !isPro();
     $('sheetHost').innerHTML = buildApprovalSheet(p, p.approval, watermark);
     $('ppSub').textContent = p.client + ' · ' + p.approval.version + ' · Record ' + p.approval.recordId + (watermark ? ' · watermarked preview (Free)' : ' · clean copy (Pro)');
     $('printOverlay').hidden = false;
@@ -686,7 +823,14 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--amber);outline-o
   /* QA surface */
   window.RP = {
     getState: function () { return state; },
-    reset: function () { state = sampleState(); save(); render(); }
+    reset: function () { state = sampleState(); save(); render(); },
+    pro: isPro,
+    licence: {
+      sig: keySig, valid: keyChecksumOk, shape: function (k) { return !!keyShape(String(k || '').toUpperCase()); },
+      setVerifyUrl: function (u) { LICENSE_VERIFY_URL = String(u || ''); render(); },
+      verifyUrl: function () { return LICENSE_VERIFY_URL; }
+    },
+    checkout: { config: CHECKOUT, live: checkoutLive, notice: checkoutNoticeText }
   };
 })();
 </script>

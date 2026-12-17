@@ -769,8 +769,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--amber);outline-o
   $('btnLicense').addEventListener('click', askLicence);
   $('planChip').addEventListener('click', askLicence);
 
-  /* Checkout wording follows the slots (checkoutLive) — used by the plan/licence dialog. */
-  var CHECKOUT = { polar: { pro: 'https://buy.polar.sh/polar_cl_WmNtRQaZ9rk17eueJclJiUX7HBApfxRLtmZI80rXi1P' }, gumroad: { pro: '' }, payhip: { pro: '' } };
+  /* Checkout wording (checkoutLive) — used by the plan/licence dialog. */
+  var CHECKOUT = { polar: { pro: 'https://buy.polar.sh/polar_cl_WmNtRQaZ9rk17eueJclJiUX7HBApfxRLtmZI80rXi1P' } };
   /* polar.pro is live (checked 18 Dec 2026): RoundProof Pro, $9 one-time, EARLYBIRD -33% on that payment. */
   function checkoutLive() {
     for (var p in CHECKOUT) {
@@ -784,7 +784,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--amber);outline-o
   function checkoutNoticeText() {
     return checkoutLive()
       ? 'Checkout is open. Polar is the merchant of record: cards, tax receipts and refunds, and a licence key arrives with the receipt.'
-      : 'Checkout is not connected yet. Nothing in this app can charge a card; see pricing or write to bridgeco31@gmail.com for a payment link and a licence key.';
+      : 'Card checkout could not be opened. Write to bridgeco31@gmail.com for a payment link and a licence key.';
   }
 
   /* =========================================================

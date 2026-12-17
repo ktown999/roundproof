@@ -524,7 +524,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--amber);outline-o
   $('planChip').addEventListener('click', askLicence);
 
   /* Checkout wording follows the slots (checkoutLive) — used by the plan/licence dialog. */
-  var CHECKOUT = { polar: { pro: '' }, gumroad: { pro: '' }, payhip: { pro: '' } };
+  var CHECKOUT = { polar: { pro: 'https://buy.polar.sh/polar_cl_WmNtRQaZ9rk17eueJclJiUX7HBApfxRLtmZI80rXi1P' }, gumroad: { pro: '' }, payhip: { pro: '' } };
   function checkoutLive() {
     for (var p in CHECKOUT) {
       if (!Object.prototype.hasOwnProperty.call(CHECKOUT, p)) continue;

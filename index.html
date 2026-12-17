@@ -361,7 +361,7 @@ dialog::backdrop{background:rgba(16,17,20,.45)}
   /* Checkout slots — paste Polar / Gumroad / Payhip links in CHECKOUT and the wording
      and buttons turn live; while every slot is empty the page says so in the open. */
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  var CHECKOUT = { polar: { pro: '' }, gumroad: { pro: '' }, payhip: { pro: '' } };
+  var CHECKOUT = { polar: { pro: 'https://buy.polar.sh/polar_cl_WmNtRQaZ9rk17eueJclJiUX7HBApfxRLtmZI80rXi1P' }, gumroad: { pro: '' }, payhip: { pro: '' } };
   var PLANS = {
     pro: { name: 'RoundProof Pro — per project', price: '$9 one-time', note: 'One project, unlimited rounds, clean approval PDF, version history, comment export. No expiry.' }
   };

@@ -74,6 +74,7 @@ aside{border-left:1px solid var(--line);background:#fff;display:flex;flex-direct
 .btn.primary:hover{background:#000}
 .btn.amber{background:var(--amber);color:#fff;border-color:var(--amber);margin-bottom:9px}
 .btn.small{padding:9px;font-size:13px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.95em}
 .hint{font-size:11.5px;color:var(--soft);text-align:center;margin-top:10px;line-height:1.5}
 .stamp{background:var(--green-bg);border:1px solid #CFE2D5;border-radius:12px;padding:14px}
 .stamp .row{display:flex;align-items:center;gap:9px}
@@ -227,7 +228,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--amber);outline-o
         <div class="cs">Opens RetainerLens with this client in mind — one read-only link shows hours used, hours left and the work log, no client login. <a href="https://ktown999.github.io/retainerlens/client.html?demo=1&from=roundproof" id="crosslinkDemo" target="_blank" rel="noopener">See a sample client link</a>.</div>
       </div>
 
-      <div class="upnote" id="upgradeNote">Free record is a watermarked preview. Pro removes the watermark and adds unlimited rounds, version history and comment export — $9 per project, or $5 with the launch code RP30 for the first 30. <a href="index.html#pricing">See pricing →</a></div>
+      <div class="upnote" id="upgradeNote">Free record is a watermarked preview. Pro removes the watermark and adds unlimited rounds, version history and comment export — $9 per project, or $6.03 with the launch code EARLYBIRD at checkout. <a href="index.html#pricing">See pricing →</a></div>
       <div class="hint">Saved to this project’s record. The client page stays read-only.</div>
     </div>
   </aside>
@@ -283,6 +284,18 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--amber);outline-o
       <button class="btn-ghost" type="submit" id="licSubmit" style="background:var(--ink);color:#fff;border-color:var(--ink)">Turn it on</button>
     </div>
   </form>
+</dialog>
+
+<!-- back from Polar checkout -->
+<dialog id="returnDlg" aria-labelledby="retTitle">
+  <div class="dlg">
+    <h2 id="retTitle">Thank you — your licence key is next</h2>
+    <div class="lede" id="retBody"></div>
+    <div class="row">
+      <button class="btn-ghost" type="button" id="retClose">Later</button>
+      <button class="btn-ghost" type="button" id="retLic" style="background:var(--ink);color:#fff;border-color:var(--ink)">Enter a licence key</button>
+    </div>
+  </div>
 </dialog>
 
 <!-- print overlay -->
@@ -465,7 +478,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--amber);outline-o
     if ($('licHint')) {
       $('licHint').textContent = LICENSE_VERIFY_URL
         ? 'A key is checked with the seller on this page (POST /api/license). Nothing else is sent, and a key the seller does not know is refused.'
-        : 'Polar, Gumroad and Payhip each issue a key with the receipt. This build has no server, so the key is checked in this browser against its own checksum: that stops a typo or an invented string, not somebody who reads the source. The seller\'s record of the purchase is the real one — write to the address at the bottom if a key stops working.';
+        : 'The receipt from Polar comes with a licence key. This build has no server, so the key is checked in this browser against its own checksum: that stops a typo or an invented string, not somebody who reads the source. The seller\'s record of the purchase is the real one — write to the address at the bottom if a key stops working.';
     }
     if ($('checkoutNotice')) $('checkoutNotice').textContent = checkoutNoticeText();
   }
@@ -525,6 +538,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--amber);outline-o
 
   /* Checkout wording follows the slots (checkoutLive) — used by the plan/licence dialog. */
   var CHECKOUT = { polar: { pro: 'https://buy.polar.sh/polar_cl_WmNtRQaZ9rk17eueJclJiUX7HBApfxRLtmZI80rXi1P' }, gumroad: { pro: '' }, payhip: { pro: '' } };
+  /* polar.pro is live (checked 18 Dec 2026): RoundProof Pro, $9 one-time, EARLYBIRD -33% on that payment. */
   function checkoutLive() {
     for (var p in CHECKOUT) {
       if (!Object.prototype.hasOwnProperty.call(CHECKOUT, p)) continue;
@@ -536,7 +550,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--amber);outline-o
   }
   function checkoutNoticeText() {
     return checkoutLive()
-      ? 'Checkout is open. Polar is the merchant of record: cards, tax receipts and refunds. Gumroad and Payhip sell the same plan, and a licence key arrives with the receipt.'
+      ? 'Checkout is open. Polar is the merchant of record: cards, tax receipts and refunds, and a licence key arrives with the receipt.'
       : 'Checkout is not connected yet. Nothing in this app can charge a card; see pricing or write to bridgeco31@gmail.com for a payment link and a licence key.';
   }
 
@@ -813,8 +827,31 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--amber);outline-o
     }).catch(function () {});
   });
 
+  /* =========================================================
+     Back from Polar checkout
+     The product's success URL is .../roundproof/?checkout_id={CHECKOUT_ID}
+     ========================================================= */
+  function fromCheckout() {
+    var id = qs.get('checkout_id') || qs.get('checkoutId') || '';
+    if (!id) return;
+    var st = (qs.get('checkout_status') || '').toLowerCase();
+    var done = !st || /succeed|paid|complete|confirm/.test(st);
+    $('retTitle').textContent = done ? 'Thank you — your licence key is next' : 'Checkout not completed';
+    $('retBody').innerHTML = done
+      ? '<p>You are back from Polar checkout. Polar emails the receipt to the address you paid with, and your RoundProof licence key (<span class="mono">RP-PRO-…</span>) goes to the same address — usually within a few minutes.</p>' +
+        '<p><b>Next:</b> press <b>Enter a licence key</b> and paste it. Pro turns on in this browser: the watermark comes off the approval record, rounds stop counting and the comment export opens.</p>' +
+        '<p class="hint">Checkout ID <span class="mono">' + esc(id) + '</span>. Nothing in your inbox after ten minutes? Write to <b>bridgeco31@gmail.com</b> with that ID. 7-day money-back guarantee, no reason asked.</p>'
+      : '<p>Polar did not complete the payment, so nothing was charged. Start the checkout again from the price button, or email <b>bridgeco31@gmail.com</b> if the card was refused.</p>' +
+        '<p class="hint">Checkout ID <span class="mono">' + esc(id) + '</span>. 7-day money-back guarantee, no reason asked.</p>';
+    $('returnDlg').showModal();
+    try { history.replaceState(null, '', location.pathname); } catch (e) {}
+  }
+  $('retClose').addEventListener('click', function () { $('returnDlg').close(); });
+  $('retLic').addEventListener('click', function () { $('returnDlg').close(); askLicence(); });
+
   render();
   cloudBoot();
+  fromCheckout();
 
   /* QA surface */
   window.RP = {

@@ -118,6 +118,7 @@ dialog::backdrop{background:rgba(16,17,20,.45)}
 .dlg-in h3{margin:0 0 4px;font-size:20px;font-weight:650;letter-spacing:-.01em}
 .dlg-in .price-line{font-size:15px;color:#3C4046;margin:10px 0 0;line-height:1.6}
 .dlg-in .note{font-size:12.5px;color:var(--muted);margin-top:12px;line-height:1.55}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.95em}
 .dlg-in .row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
 .dlg-in .row .btn{flex:1}
 /* in-page product mock */
@@ -223,7 +224,7 @@ dialog::backdrop{background:rgba(16,17,20,.45)}
   <div class="wrap">
     <div class="eyebrow">Pricing</div>
     <h2 style="margin-top:8px">Priced per project, not per seat</h2>
-    <p class="sub">Review platforms charge $199–249 a month for a team you don’t have. RoundProof charges for the thing you actually need: the record of one project. Launch pricing is for the first 30 paying customers — the coupon is capped at 30 uses, then standard pricing applies.</p>
+    <p class="sub">Review platforms charge $199–249 a month for a team you don’t have. RoundProof charges for the thing you actually need: the record of one project. The launch coupon <b>EARLYBIRD</b> takes 33% off for the first 30 customers (one payment of $6.03 instead of $9), until 18 Jan 2027 — then standard pricing applies.</p>
 
     <div class="price">
       <div class="card">
@@ -241,8 +242,8 @@ dialog::backdrop{background:rgba(16,17,20,.45)}
       <div class="card hi">
         <span class="tag">Launch · first 30</span>
         <div class="eyebrow" style="margin-top:12px">Pro · per project</div>
-        <div class="amt">$5<small> / project</small></div>
-        <div class="was">Launch price for the first 30 customers · standard $9 / project after that</div>
+        <div class="amt">$9<small> / project</small></div>
+        <div class="was">First payment <b>$6.03</b> with the code <b>EARLYBIRD</b> at checkout (33% off · 30 uses · until 18 Jan 2027)</div>
         <ul>
           <li>One project, unlimited rounds</li>
           <li>Clean A4 approval record PDF (no watermark)</li>
@@ -250,15 +251,15 @@ dialog::backdrop{background:rgba(16,17,20,.45)}
           <li>Comment export</li>
           <li>No expiry</li>
         </ul>
-        <button class="btn amber" type="button" data-buy="pro">Get one project — $5</button>
+        <button class="btn amber" type="button" data-buy="pro">Get one project — $9</button>
       </div>
     </div>
 
     <div class="ladder" aria-label="Price ladder">
       <b>Price ladder:</b>
       <span>Free $0</span><span class="ar">→</span>
-      <span><b>Launch (first 30 customers):</b> $5 / project</span><span class="ar">→</span>
-      <span><b>Standard:</b> $9 / project</span>
+      <span><b>One project:</b> $9</span><span class="ar">→</span>
+      <span><b>With</b> <b class="mono">EARLYBIRD</b>: $6.03</span>
       <span class="ar">·</span>
       <span>Every paid order includes a 7-day money-back guarantee.</span>
     </div>
@@ -271,7 +272,7 @@ dialog::backdrop{background:rgba(16,17,20,.45)}
       </div>
     </div>
     <p class="sub" style="margin-top:12px;font-size:12.5px" id="assureSetup"><b>Checkout is not connected yet</b> — nothing on this page can charge a card. Payment through Polar, Gumroad or Payhip opens after setup; until then write to <a href="mailto:bridgeco31@gmail.com?subject=RoundProof%20reservation">bridgeco31@gmail.com</a> with the project you want. Prices in USD. The launch coupon is limited to 30 uses — that is the actual limit, not a countdown timer.</p>
-    <p class="sub" style="margin-top:12px;font-size:12.5px" id="assureLive" hidden><b>Checkout is open.</b> <b>Polar</b> is the merchant of record (cards, tax receipts and refunds); Gumroad and Payhip sell the same plan. Prices in USD. The launch coupon is limited to 30 uses — that is the actual limit, not a countdown timer.</p>
+    <p class="sub" style="margin-top:12px;font-size:12.5px" id="assureLive" hidden><b>Checkout is open.</b> <b>Polar</b> is the merchant of record (cards, tax receipts and refunds). Prices in USD. One project is $9; the code <b>EARLYBIRD</b> takes 33% off ($6.03) for the first 30 customers, until 18 Jan 2027 — that is the actual limit, not a countdown timer.</p>
   </div>
 </section>
 
@@ -299,9 +300,9 @@ dialog::backdrop{background:rgba(16,17,20,.45)}
       <details><summary>Do you store my files?</summary><p>No. RoundProof embeds the link you already use (YouTube unlisted, Vimeo, Drive preview). The media stays where it is; we keep the comments, versions and timestamps.</p></details>
       <details><summary>Is an approval legally binding?</summary><p>It is a record, not a legal opinion or a contract. It documents which version was approved, when, and what was asked for in each round. If a dispute goes further, that record is the thing you attach.</p></details>
       <details><summary>What counts as one round?</summary><p>One batch of feedback. When your client submits the round, additional notes become a new round — which is exactly what you want to show when the third round arrives on a two-round package.</p></details>
-      <details><summary>What is the difference between the launch price and standard price?</summary><p>The product is the same. The launch code RP30 is limited to 30 uses: $5 per project. After the 30 uses are gone, the standard price of $9 per project applies. There is no countdown timer.</p></details>
+      <details><summary>What is the difference between the launch price and standard price?</summary><p>The product is the same. The launch code EARLYBIRD takes 33% off — $6.03 instead of $9 for that project — and is limited to 30 uses and until 18 Jan 2027. After that the standard price of $9 per project applies. There is no countdown timer.</p></details>
       <details><summary>What if it isn’t for me?</summary><p>Reply to your receipt within 7 days and you get a full refund — no reason needed. Card refunds usually appear within 5–10 business days.</p></details>
-      <details><summary>I only need this once.</summary><p>Then pay $5 (launch) or $9 (standard) for that project. There is no subscription trap for a single delivery.</p></details>
+      <details><summary>I only need this once.</summary><p>Then pay $9 for that project, or $6.03 with the launch code EARLYBIRD. There is no subscription trap for a single delivery.</p></details>
       <details><summary>Where is my data kept?</summary><p>Everything you type stays in this browser until the hosted version ships. The client link carries the round, the comments and the approval in the URL itself, so it opens on any device with no account — and it does not change after you send it.</p></details>
     </div>
   </div>
@@ -362,6 +363,7 @@ dialog::backdrop{background:rgba(16,17,20,.45)}
      and buttons turn live; while every slot is empty the page says so in the open. */
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var CHECKOUT = { polar: { pro: 'https://buy.polar.sh/polar_cl_WmNtRQaZ9rk17eueJclJiUX7HBApfxRLtmZI80rXi1P' }, gumroad: { pro: '' }, payhip: { pro: '' } };
+  /* polar.pro is live (checked 18 Dec 2026): RoundProof Pro, $9 one-time; EARLYBIRD (-33%) took it to $6.03 in the checkout. */
   var PLANS = {
     pro: { name: 'RoundProof Pro — per project', price: '$9 one-time', note: 'One project, unlimited rounds, clean approval PDF, version history, comment export. No expiry.' }
   };
@@ -417,9 +419,9 @@ dialog::backdrop{background:rgba(16,17,20,.45)}
   function buyDialog() {
     var plan = PLANS.pro, live = checkoutLive();
     showDlg(plan.name,
-      '<b>$9 one-time</b> — or <b>$5</b> with the launch code <b>RP30</b> for the first 30 customers. 7-day money-back guarantee, no reason asked.',
+      '<b>$9 one-time</b> — or <b>$6.03</b> with the launch code <b>EARLYBIRD</b> at checkout (33% off, 30 uses, until 18 Jan 2027). 7-day money-back guarantee, no reason asked.',
       plan.note + ' ' + (live
-        ? 'Polar is the merchant of record: cards, tax receipts and refunds. Gumroad and Payhip sell the same plan, and a licence key arrives with the receipt.'
+        ? 'Polar is the merchant of record: cards, tax receipts and refunds, and a licence key arrives with the receipt.'
         : 'Checkout is not connected in this build yet, so nothing here can charge a card. Write to bridgeco31@gmail.com with the project you want and you will get a payment link and a licence key.'),
       [{ label: 'Polar', cls: 'primary', fn: function () { goCheckout('polar'); } },
        { label: 'Gumroad', cls: 'primary', fn: function () { goCheckout('gumroad'); } },
@@ -431,7 +433,30 @@ dialog::backdrop{background:rgba(16,17,20,.45)}
   });
   if (dlg) dlg.addEventListener('click', function (e) { if (e.target === dlg && dlg.open) dlg.close(); });
 
-  window.RP_LANDING = { CHECKOUT: CHECKOUT, PLANS: PLANS, checkoutLive: checkoutLive, renderCheckout: renderCheckout, buyDialog: buyDialog, goCheckout: goCheckout };
+  /* ---------------------------------------------------------
+     Back from Polar checkout. The product's success URL is
+     https://ktown999.github.io/roundproof/?checkout_id={CHECKOUT_ID}
+     --------------------------------------------------------- */
+  function fromCheckout() {
+    var q = new URLSearchParams(location.search);
+    var id = q.get('checkout_id') || q.get('checkoutId') || '';
+    if (!id) return;
+    var st = (q.get('checkout_status') || '').toLowerCase();
+    var done = !st || /succeed|paid|complete|confirm/.test(st);
+    showDlg(done ? 'Thank you — your licence key is next' : 'Checkout not completed',
+      done ? '<b>Payment complete.</b>' : '',
+      (done
+        ? '<p>You are back from Polar checkout. Polar emails the receipt to the address you paid with, and your RoundProof licence key (<span class="mono">RP-PRO-…</span>) goes to the same address — usually within a few minutes.</p>' +
+          '<p><b>Next:</b> open the project, choose <b>Licence → Enter a licence key</b> and paste the key. Pro removes the watermark from the approval record and covers one project with unlimited rounds.</p>'
+        : '<p>Polar did not complete the payment, so nothing was charged. Start the checkout again from the price button, or email <b>bridgeco31@gmail.com</b> if the card was refused.</p>') +
+      '<p class="small muted">Checkout ID <span class="mono">' + esc(id) + '</span>. Nothing in your inbox after ten minutes? Write to <b>bridgeco31@gmail.com</b> with that ID. 7-day money-back guarantee, no reason asked.</p>',
+      [{ label: 'Open the project', cls: 'primary', href: 'app.html' },
+       { label: 'Close', cls: 'ghost', fn: closeDlg }]);
+    try { history.replaceState(null, '', location.pathname); } catch (e) {}
+  }
+  fromCheckout();
+
+  window.RP_LANDING = { CHECKOUT: CHECKOUT, PLANS: PLANS, checkoutLive: checkoutLive, renderCheckout: renderCheckout, buyDialog: buyDialog, goCheckout: goCheckout, fromCheckout: fromCheckout };
 })();
 </script>
 </body>

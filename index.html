@@ -418,15 +418,20 @@ dialog::backdrop{background:rgba(16,17,20,.45)}
   }
   function buyDialog() {
     var plan = PLANS.pro, live = checkoutLive();
+    /* Only providers with a pasted link get a button — an empty slot would open a
+       "Checkout is not open yet" dialog under a notice that says checkout is open. */
+    var btns = [];
+    ['polar', 'gumroad', 'payhip'].forEach(function (p) {
+      if (!(CHECKOUT[p] || {}).pro) return;
+      btns.push({ label: p.charAt(0).toUpperCase() + p.slice(1), cls: 'primary', fn: function () { goCheckout(p); } });
+    });
+    btns.push({ label: 'Close', cls: 'ghost', fn: closeDlg });
     showDlg(plan.name,
       '<b>$9 one-time</b> — or <b>$6.03</b> with the launch code <b>EARLYBIRD</b> at checkout (33% off, 30 uses, until 18 Jan 2027). 7-day money-back guarantee, no reason asked.',
       plan.note + ' ' + (live
         ? 'Polar is the merchant of record: cards, tax receipts and refunds, and a licence key arrives with the receipt.'
         : 'Checkout is not connected in this build yet, so nothing here can charge a card. Write to bridgeco31@gmail.com with the project you want and you will get a payment link and a licence key.'),
-      [{ label: 'Polar', cls: 'primary', fn: function () { goCheckout('polar'); } },
-       { label: 'Gumroad', cls: 'primary', fn: function () { goCheckout('gumroad'); } },
-       { label: 'Payhip', cls: 'primary', fn: function () { goCheckout('payhip'); } },
-       { label: 'Close', cls: 'ghost', fn: closeDlg }]);
+      btns);
   }
   document.querySelectorAll('[data-buy]').forEach(function (btn) {
     btn.addEventListener('click', buyDialog);

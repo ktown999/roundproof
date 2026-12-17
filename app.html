@@ -305,7 +305,6 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--amber);outline-o
   var $ = function (id) { return document.getElementById(id); };
   var qs = new URLSearchParams(location.search);
   var LS_KEY = 'rp_state_v1';
-  var DEMO = qs.get('demo_key') === 'pro' ? 'pro' : null;   /* testing switch only — never saved */
   var EDITION = '';   /* the paid delivery build sets 'pro'; the public build stays free until a licence is entered */
 
   function esc(s) {
@@ -452,18 +451,15 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--amber);outline-o
   function licClear() { try { localStorage.removeItem(LIC_FAIL); } catch (e) {} }
   function licenceActive(l) { return !!(l && l.kind === 'pro' && !(l.expiresAt && new Date(l.expiresAt) <= new Date())); }
   function isPro() {
-    if (DEMO === 'pro') return true;
     if (EDITION === 'pro') return true;
     if (state.cloud && state.plan === 'pro') return true;
     return licenceActive(state.license);
   }
   function renderLicenceState() {
     var lic = state.license;
-    if ($('planChip')) $('planChip').textContent = DEMO === 'pro' ? 'Pro plan (demo)' : (isPro() ? 'Pro plan' : 'Free plan');
+    if ($('planChip')) $('planChip').textContent = isPro() ? 'Pro plan' : 'Free plan';
     if ($('licState')) {
-      $('licState').textContent = DEMO === 'pro'
-        ? 'Demo licence (Pro) — a testing switch in the address bar. It is not a purchase and it is not saved; close the tab and it is gone.'
-        : lic ? ('Licence ' + lic.key + ' · ' + (lic.verified === 'server' ? 'checked with the seller' : 'checked in this browser'))
+      $('licState').textContent = lic ? ('Licence ' + lic.key + ' · ' + (lic.verified === 'server' ? 'checked with the seller' : 'checked in this browser'))
         : 'No licence in this browser.';
     }
     if ($('licHint')) {

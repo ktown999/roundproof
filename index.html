@@ -111,6 +111,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 60px;color:var(--soft);fo
 footer .row{display:flex;gap:18px 28px;flex-wrap:wrap;justify-content:space-between;align-items:flex-start}
 footer .fbrand{display:flex;flex-direction:column;gap:8px}
 footer .legal{max-width:640px;line-height:1.6}
+footer .tools h4{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+footer .tools ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:5px 22px;min-width:220px}
 footer a{text-decoration:none}
 footer a:hover{text-decoration:underline}
 dialog{border:none;border-radius:16px;padding:0;max-width:min(480px,calc(100vw - 32px));width:100%;box-shadow:0 30px 80px -20px rgba(16,17,20,.5);background:#fff;color:var(--ink)}
@@ -145,7 +147,7 @@ dialog::backdrop{background:rgba(16,17,20,.45)}
   .cross{grid-template-columns:1fr}
   .nav a.lnk.hide-sm{display:none}
 }
-@media (max-width:560px){.wrap{padding:0 18px}.nav-in{gap:12px}.cb-brand .cb-word{display:none}}
+@media (max-width:560px){.wrap{padding:0 18px}.nav-in{gap:10px}.cb-brand .cb-word{display:none}.nav a.btn.ghost.sm{display:none}}
 </style>
 </head>
 <body>
@@ -404,7 +406,7 @@ dialog::backdrop{background:rgba(16,17,20,.45)}
 <div class="wrap hero">
   <div class="eyebrow">For freelancers and one-person studios</div>
   <h1>Every revision round,<br><em>on the record.</em></h1>
-  <p class="lead">Send one link. Your client comments on the cut, approves the version, and you both keep a timestamped record of how many rounds it took — without a $199-a-month review platform and without asking your client to create an account.</p>
+  <p class="lead">Send one review link per cut: your client comments and approves, and you keep a dated record of every round.</p>
   <div class="cta">
     <a class="btn primary" href="app.html">Start a free project</a>
     <a class="btn ghost" href="app.html?demo=1">Open the sample approval →</a>
@@ -458,7 +460,7 @@ dialog::backdrop{background:rgba(16,17,20,.45)}
   <div class="wrap">
     <div class="eyebrow">Pricing</div>
     <h2 style="margin-top:8px">Priced per project, not per seat</h2>
-    <p class="sub">Review platforms charge $199–249 a month for a team you don’t have. RoundProof charges for the thing you actually need: the record of one project. The launch coupon <b>EARLYBIRD</b> takes 33% off for the first 30 customers (one payment of $6.03 instead of $9), until 18 Jan 2027 — then standard pricing applies.</p>
+    <p class="sub">Filestage Starter and Ziflow Standard start at $199 a month (annual billing, checked 19 December 2026). RoundProof charges for the thing you actually need — the record of one project: $9 once. The launch coupon <b>EARLYBIRD</b> takes 33% off for the first 30 customers (one payment of $6.03 instead of $9), until 18 Jan 2027 — then standard pricing applies.</p>
 
     <div class="price">
       <div class="card">
@@ -509,6 +511,31 @@ dialog::backdrop{background:rgba(16,17,20,.45)}
   </div>
 </section>
 
+<section id="compare" style="padding-top:0">
+  <div class="wrap">
+    <div class="eyebrow">What a review platform costs</div>
+    <h2 style="margin-top:8px">Filestage or Ziflow — or one project record for $9?</h2>
+    <p class="sub">Review platforms host the files and charge per seat or per month. RoundProof does not host your video: it links to your YouTube or Vimeo upload, keeps the round counter and the comments, and gives you a dated A4 approval record your client can open without an account.</p>
+    <div style="overflow-x:auto;margin-top:18px">
+      <table style="width:100%;min-width:600px;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;font-size:13.5px">
+        <thead><tr style="text-align:left;color:var(--soft);font-size:11px;letter-spacing:.08em;text-transform:uppercase">
+          <th style="padding:10px 14px;border-bottom:1px solid var(--line)">Tool</th>
+          <th style="padding:10px 14px;border-bottom:1px solid var(--line)">Published price</th>
+          <th style="padding:10px 14px;border-bottom:1px solid var(--line)">What it is for</th>
+        </tr></thead>
+        <tbody>
+          <tr><td style="padding:9px 14px;border-bottom:1px solid var(--line);color:var(--soft)">Filestage</td><td style="padding:9px 14px;border-bottom:1px solid var(--line)">from $199/mo (Starter, annual)</td><td style="padding:9px 14px;border-bottom:1px solid var(--line)">Full review platform — hosts files, team workflow</td></tr>
+          <tr><td style="padding:9px 14px;border-bottom:1px solid var(--line);color:var(--soft)">Ziflow</td><td style="padding:9px 14px;border-bottom:1px solid var(--line)">from $199/mo (Standard, annual)</td><td style="padding:9px 14px;border-bottom:1px solid var(--line)">Full review platform — hosts files, team workflow</td></tr>
+          <tr><td style="padding:9px 14px;border-bottom:1px solid var(--line);color:var(--soft)">ReviewStudio</td><td style="padding:9px 14px;border-bottom:1px solid var(--line)">from $12/user/mo (annual)</td><td style="padding:9px 14px;border-bottom:1px solid var(--line)">Review platform with hosting</td></tr>
+          <tr><td style="padding:9px 14px;border-bottom:1px solid var(--line);color:var(--soft)">Frame.io</td><td style="padding:9px 14px;border-bottom:1px solid var(--line)">from $15/member/mo</td><td style="padding:9px 14px;border-bottom:1px solid var(--line)">Video review with hosting</td></tr>
+          <tr><td style="padding:9px 14px;color:var(--ink)"><b>RoundProof</b></td><td style="padding:9px 14px"><b>$9 once per project</b> · $6.03 with EARLYBIRD</td><td style="padding:9px 14px">No-account client link, round counter, dated A4 approval record. Links to your YouTube or Vimeo upload — no file hosting.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sub" style="margin-top:10px;font-size:12.5px">Competitor prices read on 19 December 2026 from public vendor and comparison pages. They change; check before you buy.</p>
+  </div>
+</section>
+
 <section id="kit" style="padding-top:0">
   <div class="wrap">
     <div class="cross">
@@ -553,6 +580,19 @@ dialog::backdrop{background:rgba(16,17,20,.45)}
           <span class="cb-word">COREBRIDGE</span>
         </span>
         <div>Operated by COREBRIDGE · <a href="mailto:bridgeco31@gmail.com">bridgeco31@gmail.com</a></div>
+      </div>
+      <div class="tools">
+        <h4>Other COREBRIDGE tools</h4>
+        <ul>
+          <li><a href="https://ktown999.github.io/retainerlens/">RetainerLens</a></li>
+          <li><a href="https://ktown999.github.io/aireceipt/">AI Receipt</a></li>
+          <li><a href="https://ktown999.github.io/showclear/">ShowClear</a></li>
+          <li><a href="https://ktown999.github.io/closeproof/">CloseProof</a></li>
+          <li><a href="https://ktown999.github.io/brandkithub/">BrandKit Hub</a></li>
+          <li><a href="https://ktown999.github.io/tendergate/">TenderGate</a></li>
+          <li><a href="https://ktown999.github.io/shipnote/">ShipNote</a></li>
+          <li><a href="https://ktown999.github.io/licensecard/">LicenseCard</a></li>
+        </ul>
       </div>
       <div class="legal">
         RoundProof is a record-keeping tool, not legal advice. It records the versions, comments and approvals entered on the client link.<br>

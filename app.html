@@ -425,7 +425,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--amber);outline-o
       <div class="tc">0:11 / 0:30</div>
     </div>
     <div class="versions" id="versionsRow"></div>
-    <div class="stagefoot">Operated by COREBRIDGE · <a href="mailto:bridgeco31@gmail.com">bridgeco31@gmail.com</a> · RoundProof is a record-keeping tool, not legal advice.</div>
+    <div class="stagefoot">Operated by COREBRIDGE · <a href="mailto:bridgeco31@gmail.com">bridgeco31@gmail.com</a> · RoundProof is a record-keeping tool, not legal advice.<div class="more">More COREBRIDGE tools: <a href="https://ktown999.github.io/retainerlens/">RetainerLens</a> · <a href="https://ktown999.github.io/aireceipt/">AI Receipt</a> · <a href="https://ktown999.github.io/showclear/">ShowClear</a> · <a href="https://ktown999.github.io/closeproof/">CloseProof</a> · <a href="https://ktown999.github.io/brandkithub/">BrandKit Hub</a> · <a href="https://ktown999.github.io/tendergate/">TenderGate</a> · <a href="https://ktown999.github.io/shipnote/">ShipNote</a> · <a href="https://ktown999.github.io/licensecard/">LicenseCard</a></div></div>
   </div>
 
   <aside>
@@ -461,7 +461,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--amber);outline-o
         <div class="cs">Opens RetainerLens with this client in mind — one read-only link shows hours used, hours left and the work log, no client login. <a href="https://ktown999.github.io/retainerlens/client.html?demo=1&from=roundproof" id="crosslinkDemo" target="_blank" rel="noopener">See a sample client link</a>.</div>
       </div>
 
-      <div class="upnote" id="upgradeNote">Free record is a watermarked preview. Pro removes the watermark and adds unlimited rounds, version history and comment export — $9 per project, or $6.03 with the launch code EARLYBIRD at checkout. <a href="index.html#pricing">See pricing →</a></div>
+      <div class="upnote" id="upgradeNote">Free record is a watermarked preview. Pro is $9 once for this project — unlimited rounds, version history, comment export and a clean approval PDF. EARLYBIRD takes 33% off ($6.03).<br><button class="btn-ghost" type="button" id="btnBuyPro" style="background:var(--ink);color:#fff;border-color:var(--ink);margin-top:7px">Buy Pro — $9 for this project</button> <a href="index.html#pricing">See pricing →</a></div>
       <div class="hint">Saved to this project’s record. The client page stays read-only.</div>
     </div>
   </aside>
@@ -513,6 +513,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--amber);outline-o
     <p class="lede" id="checkoutNotice" style="margin-top:6px"></p>
     <p class="lede">Pro keys do not expire.</p>
     <div class="row">
+      <button class="btn-ghost" type="button" id="btnBuyPro2" style="background:var(--amber);color:#fff;border-color:var(--amber)">Buy Pro — $9</button>
       <button class="btn-ghost" type="button" id="licCancel">Cancel</button>
       <button class="btn-ghost" type="submit" id="licSubmit" style="background:var(--ink);color:#fff;border-color:var(--ink)">Turn it on</button>
     </div>
@@ -768,6 +769,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--amber);outline-o
   $('licCancel').addEventListener('click', function () { $('licDlg').close(); });
   $('btnLicense').addEventListener('click', askLicence);
   $('planChip').addEventListener('click', askLicence);
+  $('btnBuyPro').addEventListener('click', function () { openProCheckout(); });
+  $('btnBuyPro2').addEventListener('click', function () { openProCheckout(); });
 
   /* Checkout wording (checkoutLive) — used by the plan/licence dialog. */
   var CHECKOUT = { polar: { pro: 'https://buy.polar.sh/polar_cl_WmNtRQaZ9rk17eueJclJiUX7HBApfxRLtmZI80rXi1P' } };
@@ -785,6 +788,18 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--amber);outline-o
     return checkoutLive()
       ? 'Checkout is open. Polar is the merchant of record: cards, tax receipts and refunds, and a licence key arrives with the receipt.'
       : 'Card checkout could not be opened. Write to bridgeco31@gmail.com for a payment link and a licence key.';
+  }
+  function openProCheckout() {
+    var url = CHECKOUT.polar && CHECKOUT.polar.pro;
+    if (url) {
+      /* window.open with 'noopener' returns null even when the tab opens, so keep the
+         same-tab fallback on the return value instead. */
+      var w = window.open(url, '_blank');
+      if (w) { try { w.opener = null; } catch (e) {} }
+      else { window.location.href = url; }
+      return true;
+    }
+    return false;
   }
 
   /* =========================================================
@@ -829,7 +844,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--amber);outline-o
     var ob = $('overBanner');
     if (over && !approval) {
       ob.hidden = false;
-      ob.textContent = 'Round ' + p.currentRound + ' requested — that is ' + (p.currentRound - p.roundsIncluded) + ' round' + ((p.currentRound - p.roundsIncluded) === 1 ? '' : 's') + ' beyond the ' + p.roundsIncluded + ' included in this package. RoundProof records the request as a new round.';
+      ob.innerHTML = 'Round ' + p.currentRound + ' requested — that is ' + (p.currentRound - p.roundsIncluded) + ' round' + ((p.currentRound - p.roundsIncluded) === 1 ? '' : 's') + ' beyond the ' + p.roundsIncluded + ' included in this package. RoundProof records the request as a new round.'+
+        (isPro() ? '' : ' <button class="btn-ghost" type="button" id="obBuyPro" style="background:var(--ink);color:#fff;border-color:var(--ink);margin-left:6px">Buy Pro — $9 for this project</button>');
+      var obb = $('obBuyPro'); if (obb) obb.addEventListener('click', function () { openProCheckout(); });
     } else { ob.hidden = true; }
 
     /* feedback feed for the current round (or approved round) */
